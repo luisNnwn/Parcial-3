@@ -26,15 +26,16 @@ public class EditRecipeActivity extends PantallaCompleta {
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
                 if (uri != null) {
                     try {
-                        // Este flag otorga permiso de lectura permanente (clave del fix)
+                        // le damos permiso de leer la uri
                         final int takeFlags = Intent.FLAG_GRANT_READ_URI_PERMISSION;
                         ContentResolver resolver = getContentResolver();
                         resolver.takePersistableUriPermission(uri, takeFlags);
                     } catch (SecurityException e) {
                         e.printStackTrace();
                     }
-
+                    //aca se guarda la uri de la imagen seleccionada
                     imagenUri = uri.toString();
+                    //se muestra la imagen en la pantalla
                     ivImagen.setImageURI(uri);
                 }
             });
@@ -54,19 +55,27 @@ public class EditRecipeActivity extends PantallaCompleta {
 
         dao = new RecipeDao(this);
 
+        // Configurar el adaptador para el Spinner
         ArrayAdapter<String> adaptador = new ArrayAdapter<>(this,
                 android.R.layout.simple_spinner_dropdown_item,
+                //le decimos las categorias
                 Arrays.asList("bebida", "postre", "plato_fuerte"));
+        // Configurar el adaptador para el Spinner
         spCategoria.setAdapter(adaptador);
 
+
         idReceta = getIntent().getLongExtra("id_receta", -1);
+        //validamos que no sea -1
         if (idReceta != -1) {
+            //obtenemos la receta
             Receta r = dao.obtenerPorId(idReceta);
+            //si no es null, llenamos los campos
             if (r != null) {
                 etNombre.setText(r.getNombre());
                 etIngredientes.setText(r.getIngredientes());
                 etPasos.setText(r.getPasos());
                 imagenUri = r.getImagen();
+                //si la imagen no es null, la mostramos
                 if (imagenUri != null) {
                     try {
                         ivImagen.setImageURI(Uri.parse(imagenUri));
@@ -74,19 +83,26 @@ public class EditRecipeActivity extends PantallaCompleta {
                         e.printStackTrace();
                     }
                 }
+                //obtenemos la posicion de la categoria
                 int pos = adaptador.getPosition(r.getCategoria());
+                //si la posicion es mayor a 0, la mostramos
                 if (pos >= 0) spCategoria.setSelection(pos);
             }
         }
 
+        //aca tenemos un keylistener
         etPasos.setOnKeyListener((v, keyCode, event) -> {
+            //si la tecla enter es presionada y la accion es presionar, agregamos una nueva linea
             if (keyCode == android.view.KeyEvent.KEYCODE_ENTER && event.getAction() == android.view.KeyEvent.ACTION_DOWN) {
 
+                //obtenemos la posicion del cursor
                 int pos = etPasos.getSelectionStart();
+                //obtenemos el texto
                 Editable texto = etPasos.getText();
 
-
+                //agregamos la nueva linea y el check
                 texto.insert(pos, "\n✔️ ");
+                //volvemos a la posicion del cursor
                 etPasos.setSelection(pos + 4);
                 return true;
             }
@@ -111,12 +127,16 @@ public class EditRecipeActivity extends PantallaCompleta {
             return;
         }
 
+        //aca se inserta el conetnido de la receta junto con la uri que ya habíamos obtenido
         Receta r = new Receta(idReceta, nombre, categoria, imagenUri, ingredientes, pasos, 0);
 
+
         if (idReceta == -1) {
+            //si es nueva
             dao.insertar(r);
             Toast.makeText(this, "Receta agregada correctamente", Toast.LENGTH_SHORT).show();
         } else {
+            //si se actualiza
             dao.actualizar(r);
             Toast.makeText(this, "Receta actualizada correctamente", Toast.LENGTH_SHORT).show();
         }

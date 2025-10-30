@@ -31,13 +31,19 @@ public class detalleReceta extends PantallaCompleta {
         btnEditar = findViewById(R.id.btnEditar);
         btnEliminar = findViewById(R.id.btnEliminar);
 
+        //instanciamos el dao
         dao = new RecipeDao(this);
+        //obtenemos el id de la receta que viene del intent
         long id = getIntent().getLongExtra("id_receta", -1);
+        //el objeto receta lo obtenemos de la base de datos con el dao
         receta = dao.obtenerPorId(id);
         if (receta == null) finish();
 
+        //mostramos los datos de la receta
         mostrarDatos();
 
+        //con este onclic se maneja el estado favorito o no de la receta
+        //y se actualiza en la base de datos
         btnFavorito.setOnClickListener(v -> {
             boolean nuevoEstado = receta.getFavorito() == 0;
             dao.cambiarFavorito(receta.getId(), nuevoEstado);
@@ -45,14 +51,17 @@ public class detalleReceta extends PantallaCompleta {
             actualizarBotonFav();
         });
 
+        //con este onclic se abre la actividad para editar la receta
         btnEditar.setOnClickListener(v -> {
             Intent i = new Intent(this, EditRecipeActivity.class);
             i.putExtra("id_receta", receta.getId());
             startActivity(i);
         });
 
+        //con este onclic se confirma la eliminación de la receta
         btnEliminar.setOnClickListener(v -> confirmarEliminacion());
     }
+
 
     @Override
     protected void onResume() {
@@ -61,8 +70,13 @@ public class detalleReceta extends PantallaCompleta {
         mostrarDatos();
     }
 
+    //mostramos los datos de la receta
     private void mostrarDatos() {
+        //mostramos la imagen de la receta
         if (receta.getImagen() != null)
+            //aca se muestra la imagen de la receta
+            //uri viene de la libreria android.net
+            //y le pasamos la imagen que viene en el objeto receta
             ivImagen.setImageURI(Uri.parse(receta.getImagen()));
         tvNombre.setText(receta.getNombre());
         tvCategoria.setText("Categoría: " + receta.getCategoria());
@@ -71,11 +85,13 @@ public class detalleReceta extends PantallaCompleta {
         actualizarBotonFav();
     }
 
+    //actualizamos el boton favorito
     private void actualizarBotonFav() {
         btnFavorito.setText(receta.getFavorito() == 1 ?
                 "Quitar de favoritos" : "Agregar a favoritos");
     }
 
+    //lanzamos un alert dialog para preguntar si la receta se quiere eliminar
     private void confirmarEliminacion() {
         new AlertDialog.Builder(this)
                 .setTitle("Eliminar receta")
@@ -89,6 +105,7 @@ public class detalleReceta extends PantallaCompleta {
                 .show();
     }
 
+    //metodo para ir hacia la última activity
     public void terminar(View v) {
         Intent intent = new Intent(this, buenProvechoDespedida.class);
         startActivity(intent);
@@ -96,6 +113,7 @@ public class detalleReceta extends PantallaCompleta {
         //finishAfterTransition();
     }
 
+    //metodo para el boton atras
     public void atras (View v) {
         Intent intent = new Intent(this, listaRecetas.class);
         startActivity(intent);
