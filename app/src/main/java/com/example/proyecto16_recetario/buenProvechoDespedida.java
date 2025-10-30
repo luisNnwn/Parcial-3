@@ -9,13 +9,12 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 //imports de la clase
-import android.widget.Button;
 import android.view.View;
 
 //import para el audio
 import android.media.MediaPlayer;
 
-public class buenProvechoDespedida extends AppCompatActivity {
+public class buenProvechoDespedida extends PantallaCompleta {
 
     //variable de clase de audio
     private MediaPlayer mediaPlayer;
@@ -30,7 +29,7 @@ public class buenProvechoDespedida extends AppCompatActivity {
         mediaPlayer = MediaPlayer.create(this, R.raw.audiobuenprovecho);
         mediaPlayer.start();
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.frameLayout2), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
@@ -47,6 +46,7 @@ public class buenProvechoDespedida extends AppCompatActivity {
     public void regresarALista(View view){
         Intent intent = new Intent(this, listaRecetas.class);
         startActivity(intent);
+        overridePendingTransition(R.anim.page_in_right, R.anim.page_out_left);
         finish();
     }
 }

@@ -1,9 +1,19 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+
+    <!-- 🔹 Tema base -->
     <style name="Base.Theme.Proyecto16_Recetario" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+        <!-- ✅ Quita ActionBar y pone pantalla completa -->
+        <item name="android:windowFullscreen">true</item>
+        <item name="windowNoTitle">true</item>
+
+        <!-- ✅ Permite que el fondo se extienda detrás de las barras -->
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:windowTranslucentNavigation">true</item>
+
     </style>
 
+    <!-- 🔹 Tema principal que se usa en AndroidManifest -->
     <style name="Theme.Proyecto16_Recetario" parent="Base.Theme.Proyecto16_Recetario" />
+
 </resources>
