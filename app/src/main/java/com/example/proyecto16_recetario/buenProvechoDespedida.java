@@ -19,6 +19,7 @@ public class buenProvechoDespedida extends PantallaCompleta {
     //variable de clase de audio
     private MediaPlayer mediaPlayer;
 
+    //comentario
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
